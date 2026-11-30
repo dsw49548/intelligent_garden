@@ -269,12 +269,12 @@ class ApiTest < Minitest::Test
     assert_equal expected, map_recommendations('data' => { 'main_species' => { 'growth' => growth } })
   end
 
-  def test_no_recommendations_for_empty_growth
+  def test_default_thresholds_for_empty_growth
     growth = {
       'soil_humidity' => nil, 'atmospheric_humidity' => nil, 'light' => nil,
       'minimum_temperature' => { 'deg_c' => nil }, 'maximum_temperature' => { 'deg_c' => nil }
     }
-    assert_nil map_recommendations('data' => { 'main_species' => { 'growth' => growth } })
+    assert_equal DEFAULT_THRESHOLDS, map_recommendations('data' => { 'main_species' => { 'growth' => growth } })
   end
 
   def test_plant_details
