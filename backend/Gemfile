@@ -8,3 +8,8 @@ gem 'webrick'
 gem 'rackup'
 gem 'dotenv'
 gem 'bcrypt'
+
+group :test do
+  gem 'minitest'
+  gem 'rack-test'
+end

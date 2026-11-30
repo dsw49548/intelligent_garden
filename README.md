@@ -109,6 +109,13 @@ Inne komendy: `mode <stable|daynight|dryout|randomwalk>`, `interval <s>`, `statu
 - **Telefon `unauthorized` w `adb devices`**: odblokuj telefon i zaakceptuj okno debugowania USB; jeśli się nie pojawia — Opcje programisty → Odwołaj autoryzacje debugowania USB, odłącz i podłącz kabel, `adb kill-server && adb devices`.
 - **Aplikacja na telefonie bez danych**: brak `adb reverse tcp:4567 tcp:4567` (np. po ponownym podłączeniu kabla) — wykonaj ponownie oba `adb reverse` i odśwież aplikację.
 
+## Tests
+
+```bash
+cd backend && bundle exec ruby -Itest test/api_test.rb
+cd frontend && npm test
+```
+
 ## Kiedy instalować zależności?
 
 **Backend (`bundle install`):**
